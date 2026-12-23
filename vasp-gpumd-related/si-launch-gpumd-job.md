@@ -10,6 +10,7 @@ ensemble 	nve
 time_step 	0
 dump_thermo	1
 dump_exyz   1
+dump_restart 1
 run  1
 !
 ```
