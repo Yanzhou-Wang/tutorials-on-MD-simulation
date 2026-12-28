@@ -1,6 +1,6 @@
 #!/bin/bash
 ### ./launch-gpumd-job.sh		FOR 东方超算的slurm作业调度
-### nohup ./launch-gpumd-job.sh  		#
+### nohup ./launch-gpumd-job.sh  		# FOR yassevers的8 v100服务器
 
 cwd=`pwd`
 nep_dest="$HOME/PATH-TO-NEP-FILE"						# Mandatory Argument. "$nep_dest" specifies an exact path of nep file
