@@ -46,7 +46,7 @@ $code
 
 # I. `yasrun_with_gpu`： yassevers的8卡服务器提交作业需要调用在$HOME/.yasconf/yasfunclib.sh里的函数
 
-写入到$HOME/.yasconf/yasfunclib.sh
+写入到`$HOME/.yasconf/yasfunclib.sh`里的`yasrun_with_gpu`函数
 ```
 #=========== GPU card evocation smartly ================
 # === 简洁 GPU 分配：带锁避免并发撞卡 ===
