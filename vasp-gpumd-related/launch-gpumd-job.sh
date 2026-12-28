@@ -1,4 +1,7 @@
 #!/bin/bash
+### ./launch-gpumd-job.sh		FOR slurm
+### nohup ./launch-gpumd-job.sh 2>&1 &  		#
+
 cwd=`pwd`
 nep_dest="$HOME/PATH-TO-NEP-FILE"						# Mandatory Argument. "$nep_dest" specifies an exact path of nep file
 code="$HOME/PATH-TO-GPUMD-CODE"							# Mandatory Argument, "$code" specifies an exact path of gpumd code							
@@ -28,12 +31,16 @@ XXXXXXXXXXX
 XXXXXXXXXX
 !
 			#sbatch script								# Mandatory, for job launching
-			cat > submit-gpumd-job.sbatch <<!
-YYYYYYYYY
-.........
-YYYYYYYYY
-!
-			sbatch submit-gpumd-job.sbatch
+#			cat > submit-gpumd-job.sbatch <<!			# FOR SLURM
+#YYYYYYYYY
+#.........
+#YYYYYYYYY
+#!
+#			sbatch submit-gpumd-job.sbatch
+			
+			source $HOME/.yasconf/yasfunclib.sh		# FOR YASSERVERS
+			yasrun_with_gpu $code > gpumd.out &		# FOR 多卡情况；yasrun_with_gpu函数放在了$HOME/.yasconf/yasfunclib.sh
+
 			cd $cwd
 			echo ">>>>>>>>>>>>> ${is[i]} | ${js[j]} | ${ks[k]} <<<<<<<<<<<<<<<<<"
 			sleep 1s
