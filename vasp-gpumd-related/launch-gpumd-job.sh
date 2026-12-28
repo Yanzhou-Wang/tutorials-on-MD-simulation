@@ -1,6 +1,6 @@
 #!/bin/bash
-### ./launch-gpumd-job.sh		FOR slurm
-### nohup ./launch-gpumd-job.sh 2>&1 &  		#
+### ./launch-gpumd-job.sh		FOR 东方超算的slurm作业调度
+### nohup ./launch-gpumd-job.sh  		#
 
 cwd=`pwd`
 nep_dest="$HOME/PATH-TO-NEP-FILE"						# Mandatory Argument. "$nep_dest" specifies an exact path of nep file
@@ -39,7 +39,7 @@ XXXXXXXXXX
 #			sbatch submit-gpumd-job.sbatch
 			
 			source $HOME/.yasconf/yasfunclib.sh		# FOR YASSERVERS
-			yasrun_with_gpu $code > gpumd.out &		# FOR 多卡情况；yasrun_with_gpu函数放在了$HOME/.yasconf/yasfunclib.sh
+			yasrun_with_gpu $code > gpumd.out 2>&1 &		# FOR 多卡情况；yasrun_with_gpu函数放在了$HOME/.yasconf/yasfunclib.sh
 
 			cd $cwd
 			echo ">>>>>>>>>>>>> ${is[i]} | ${js[j]} | ${ks[k]} <<<<<<<<<<<<<<<<<"
