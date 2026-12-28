@@ -39,7 +39,7 @@ XXXXXXXXXX
 #			sbatch submit-gpumd-job.sbatch
 			
 			source $HOME/.yasconf/yasfunclib.sh		# FOR YASSERVERS
-			yasrun_with_gpu $code > gpumd.out 2>&1 &		# FOR YASSERVERS这一多卡情况；yasrun_with_gpu函数放在了$HOME/.yasconf/yasfunclib.sh，详情去si-launch-gpumd-job.sh中参阅
+			yasrun_with_gpu $code > gpumd.out 2>&1 &		# FOR YASSERVERS这一多卡情况；yasrun_with_gpu函数放在了$HOME/.yasconf/yasfunclib.sh，请去si-launch-gpumd-job.md中复制
 
 			cd $cwd
 			echo ">>>>>>>>>>>>> ${is[i]} | ${js[j]} | ${ks[k]} <<<<<<<<<<<<<<<<<"
